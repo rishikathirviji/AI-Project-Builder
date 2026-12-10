@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: ai-project-builder-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /api/ready
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: AI_PROVIDER
+        value: demo
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: workspaces
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: LOCAL_AUTH_SECRET
+        generateValue: true
