@@ -111,8 +111,20 @@ See [frontend/.env.example](frontend/.env.example) and [backend/.env.example](ba
 4. Deploy `frontend/` to Cloudflare Pages or Vercel with `VITE_API_BASE_URL=https://<backend-url>`, `VITE_SUPABASE_URL`, and `VITE_SUPABASE_ANON_KEY`.
 5. Test registration, login, project CRUD, planner, codegen, and debugger against the live deployment.
 
+## Demo Mode & AI Providers
+
+- **`AI_PROVIDER=demo` (Default):** Works out of the box with zero external API keys or paid subscriptions. Generates deterministic structured plans, starter code files, and static/AI-style debugging suggestions so the complete workflow can be explored safely.
+- **`AI_PROVIDER=ollama` (Optional Local LLM):** Connects to a local Ollama server (`OLLAMA_BASE_URL`, `OLLAMA_MODEL`).
+- **`AI_PROVIDER=openai_compatible` (Optional External LLM):** Connects to any OpenAI-compatible Chat Completions endpoint (`AI_API_BASE_URL`, `AI_API_KEY`, `AI_MODEL`).
+
 ## Security Notes & Known Limitations
 
-- Never expose `SUPABASE_JWT_SECRET` or `AI_API_KEY` in `frontend/.env` (`VITE_*`).
+- Never expose `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET`, `LOCAL_AUTH_SECRET`, or `AI_API_KEY` in `frontend/.env` (`VITE_*`).
 - Generated and workspace code is never executed automatically.
 - Live Supabase Auth/PostgreSQL RLS and live Ollama/OpenAI-compatible LLM inference are not tested in CI without external credentials.
+- In Demo Mode, AI responses are deterministic templates rather than live LLM inference.
+- Screenshots and hosted live demo links are not bundled in this repository yet.
+
+## License
+
+No open-source license file has been applied yet. **Recommended:** MIT License if you wish to permit broad reuse, modification, and attribution while disclaiming warranty.
